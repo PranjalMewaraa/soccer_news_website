@@ -1,0 +1,41 @@
+// Prisma schema for the soccer news site.
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  WORLD_CUP
+  PREMIER_LEAGUE
+  LALIGA
+  SERIE_A
+  BUNDESLIGA
+  CHAMPIONS_LEAGUE
+  TRANSFERS
+  GENERAL
+}
+
+model Article {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  excerpt   String
+  content   String
+  imageUrl  String?
+  category  Category @default(GENERAL)
+  author    String   @default("Editorial")
+  featured  Boolean  @default(false)
+  published Boolean  @default(true)
+  views     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([published, createdAt])
+}
