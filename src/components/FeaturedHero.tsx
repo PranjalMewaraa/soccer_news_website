@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Article } from "@prisma/client";
 import CategoryBadge from "./CategoryBadge";
+import SmartImage from "./SmartImage";
 import { timeAgo } from "@/lib/format";
 
 const FALLBACK =
@@ -13,10 +14,8 @@ export default function FeaturedHero({ article }: { article: Article }) {
       className="group relative block overflow-hidden rounded-lg"
     >
       <div className="relative aspect-[16/9] w-full sm:aspect-[2/1]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={article.imageUrl || FALLBACK}
-          alt=""
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />

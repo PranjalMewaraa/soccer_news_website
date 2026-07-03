@@ -1,4 +1,5 @@
 import type { NewsItem } from "@/lib/news-types";
+import SmartImage from "./SmartImage";
 import { timeAgo } from "@/lib/format";
 
 const FALLBACK =
@@ -21,10 +22,8 @@ export default function RelatedNews({ items }: { items: NewsItem[] }) {
         className="group card overflow-hidden sm:row-span-2"
       >
         <div className="relative aspect-[16/9] overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <SmartImage
             src={lead.imageUrl || FALLBACK}
-            alt=""
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
           <span className="absolute left-2 top-2 rounded-sm bg-gold px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-dark">
@@ -56,10 +55,8 @@ export default function RelatedNews({ items }: { items: NewsItem[] }) {
             rel="noopener noreferrer"
             className="group flex gap-3 p-3"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <SmartImage
               src={n.imageUrl || FALLBACK}
-              alt=""
               className="h-14 w-20 shrink-0 rounded object-cover"
             />
             <div className="min-w-0">

@@ -60,16 +60,16 @@ export default async function HomePage() {
         {empty ? (
           <EmptyState />
         ) : (
-          <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+          <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
             {/* Main column */}
             <div className="min-w-0">
               {hero && (
-                <section className="mb-8" id="news">
+                <section className="mb-6" id="news">
                   <FeaturedHero article={hero} />
                 </section>
               )}
 
-              <section className="mb-8" id="matches">
+              <section className="mb-6" id="matches">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <SectionTitle>Stand out matches</SectionTitle>
                   <span className="text-sm font-semibold text-muted">
@@ -79,10 +79,10 @@ export default async function HomePage() {
                 <MatchList matches={matches} />
               </section>
 
-              <section className="mb-8">
+              <section className="mb-6">
                 <SectionTitle>Latest news</SectionTitle>
                 {grid.length ? (
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                     {grid.map((a) => (
                       <ArticleCard key={a.id} article={a} />
                     ))}
@@ -92,10 +92,10 @@ export default async function HomePage() {
                 )}
               </section>
 
-              <section className="mb-8" id="transfers">
+              <section className="mb-6" id="transfers">
                 <SectionTitle>Transfer news</SectionTitle>
                 {transfers.length ? (
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-4">
                     {transfers.map((a) => (
                       <ArticleCard key={a.id} article={a} />
                     ))}
@@ -125,7 +125,10 @@ export default async function HomePage() {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-6" id="standings">
+            <aside
+              className="space-y-6 lg:sticky lg:top-20 lg:self-start"
+              id="standings"
+            >
               <div>
                 <SectionTitle>Standings</SectionTitle>
                 <StandingsTable standings={standings} />

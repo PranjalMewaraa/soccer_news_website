@@ -58,7 +58,7 @@ export default function MatchList({ matches }: { matches: Match[] }) {
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
       {matches.map((m) => {
         const homeWin =
           m.homeGoals != null &&

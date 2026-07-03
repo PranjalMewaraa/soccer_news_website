@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Article } from "@prisma/client";
 import CategoryBadge from "./CategoryBadge";
+import SmartImage from "./SmartImage";
 import { timeAgo } from "@/lib/format";
 
 const FALLBACK =
@@ -19,10 +20,8 @@ export default function ArticleCard({
         href={`/news/${article.slug}`}
         className="group flex gap-3 border-b border-border py-3 last:border-0"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={article.imageUrl || FALLBACK}
-          alt=""
           className="h-16 w-24 shrink-0 rounded object-cover"
         />
         <div className="min-w-0">
@@ -42,10 +41,8 @@ export default function ArticleCard({
       className="group card overflow-hidden transition hover:shadow-lg"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <SmartImage
           src={article.imageUrl || FALLBACK}
-          alt=""
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
         <div className="absolute left-2 top-2">
